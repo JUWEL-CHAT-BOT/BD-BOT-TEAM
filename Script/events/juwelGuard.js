@@ -21,9 +21,12 @@ const SETTINGS = {
   EXEMPT_BOT_ADMINS: true,    // config.json এর ADMINBOT / DEVELOPER সবসময় ছাড় পাবে
   KICK_ON_NAME: true,         // নাম চেঞ্জ করলে কিক
   KICK_ON_PHOTO: true,        // ফটো চেঞ্জ করলে কিক
-  SNAPSHOT_ON_LOAD: false,    // ⚠️ বন্ধ রাখা হয়েছে: চালুর ১৫ সেকেন্ড পর ১০০টা গ্রুপে getThreadInfo + ছবি ডাউনলোডের বার্স্ট ফেসবুক সেশন কিল করতে পারে (Render-এ ফাইল মুছে যায় বলে প্রতি রিস্টার্টে আবার হতো)। বট ২৪ ঘণ্টা স্থিতিশীল চললে true করুন
-  SNAPSHOT_DELAY_MS: 10000,    // এক গ্রুপ থেকে আরেক গ্রুপের ব্যাকআপের মাঝে বিরতি (রেট-লিমিট এড়াতে)
-  MAX_GROUPS_ON_LOAD: 20
+  SNAPSHOT_ON_LOAD: true,     // ✅ চালু: বট চালুর পর গ্রুপগুলোর ব্যাকআপ নেয়। নামের ব্যাকআপ বটের মেমোরি থেকে সাথে সাথে (কোনো API কল ছাড়া),
+                              //    বাকি (ছবি/থিম/ইমোজি) ধীরে ধীরে — এক গ্রুপ থেকে আরেক গ্রুপের মাঝে SNAPSHOT_DELAY_MS বিরতি দিয়ে, তাই ফেসবুক সেশনে চাপ পড়ে না
+  SNAPSHOT_DELAY_MS: 20000,   // এক গ্রুপ থেকে আরেক গ্রুপের ব্যাকআপের মাঝে বিরতি (রেট-লিমিট এড়াতে)
+  FULL_SNAPSHOT_START_MS: 3 * 60 * 1000, // লগইনের ৩ মিনিট পর থেকে ধীরে ধীরে পূর্ণ ব্যাকআপ শুরু
+  MAX_GROUPS_ON_LOAD: 30,
+  RESTORE_RETRIES: 3          // নাম/ফটো ফেরানো ব্যর্থ হলে মোট কতবার চেষ্টা করবে
 };
 
 const CREDIT = "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
@@ -71,6 +74,18 @@ const isLocked = (tid, field) => {
   if (Date.now() > exp) { restoring.delete(`${tid}:${field}`); return false; }
   return true;
 };
+
+// ───────────────────────── বটের মেমোরি-ক্যাশ (global.data.threadInfo) ─────────────────────────
+// এখানে গ্রুপের আগের নাম/অ্যাডমিন লিস্ট থাকে — চেঞ্জ হওয়ার ঠিক আগের অবস্থা। ব্যাকআপ ফাইল না থাকলেও এটা দিয়ে নাম ফেরানো যায়।
+function cachedThread(tid) {
+  try {
+    const m = global.data && global.data.threadInfo;
+    const v = m && m.get ? m.get(String(tid)) : null;
+    return v && typeof v === "object" ? v : {};
+  } catch (_) { return {}; }
+}
+const idsOf = (arr) => (Array.isArray(arr) ? arr : []).map((a) => String((a && a.id) || a));
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ───────────────────────── হেল্পার ─────────────────────────
 const call = (fn, ...args) =>
@@ -146,11 +161,13 @@ const FOOT = "🛡️ 𝗔𝘂𝘁𝗼 𝗕𝗮𝗰𝗸𝘂𝗽 & 𝗥𝗲𝘀�
 const KICK_DELAY_MS = 3000; // ওয়ার্নিং দেওয়ার কত সেকেন্ড পর কিক হবে
 
 // নাম/ফটো: ব্যাকআপ ফেরানোর পর ওয়ার্নিং নোটিশ
-function noticeWarn(kind, who, oldVal, willKick) {
+function noticeWarn(kind, who, oldVal, willKick, restored = true) {
   const isName = kind === "name";
   const rows = [
     `👤 চেঞ্জকারী : ${who}`,
-    isName ? `♻️ আগের নাম ফিরিয়ে আনা হয়েছে : ${oldVal}` : `♻️ আগের ছবি ফিরিয়ে আনা হয়েছে`,
+    !restored
+      ? `⚠️ আগের ${isName ? "নাম" : "ছবি"} ফেরানো যায়নি (গ্রুপে "শুধু অ্যাডমিন" সেটিং থাকলে বটকে অ্যাডমিন করুন)`
+      : isName ? `♻️ আগের নাম ফিরিয়ে আনা হয়েছে : ${oldVal}` : `♻️ আগের ছবি ফিরিয়ে আনা হয়েছে`,
     ``,
     `⚠️ 𝗔𝗗𝗠𝗜𝗡 ছাড়া, 𝗕𝗢𝗧 𝗔𝗗𝗠𝗜𝗡 ও 𝗚𝗥𝗢𝗨𝗣 𝗔𝗗𝗠𝗜𝗡 ছাড়া`,
     `কেউ গ্রুপের ${isName ? "নাম" : "ছবি"} চেঞ্জ করতে পারবে না!`
@@ -188,22 +205,51 @@ function noticeSoft(kind, who, oldVal) {
 // ───────────────────────── onLoad: বট চালু হলে ব্যাকআপ নেওয়া ─────────────────────────
 module.exports.onLoad = async function ({ api }) {
   if (!SETTINGS.SNAPSHOT_ON_LOAD) return;
-  // অ্যাসিঙ্ক ব্যাকগ্রাউন্ডে চলবে, বটের স্টার্টআপ আটকাবে না
+
+  // ধাপ ১ (ফ্রি, কোনো API কল নেই): বটের মেমোরি-ক্যাশ থেকে সব গ্রুপের নামের ব্যাকআপ
+  setTimeout(() => {
+    try {
+      const map = global.data && global.data.threadInfo;
+      let n = 0;
+      if (map && map.forEach) {
+        map.forEach((info, tid) => {
+          tid = String(tid);
+          if (tid.length <= 16 || !info || !info.threadName) return; // ইনবক্স/নামহীন বাদ
+          if (readSnap(tid)) return;
+          writeSnap(tid, { name: info.threadName, emoji: null, color: null, hasImage: false, full: false, savedAt: Date.now() });
+          n++;
+        });
+      }
+      if (n) console.log(`[juwelGuard] Name backup ready for ${n} group(s).`);
+    } catch (e) { console.log("[juwelGuard] name backup skipped:", e && e.message); }
+  }, 5000);
+
+  // ধাপ ২ (ধীরে ধীরে): ছবি/থিম/ইমোজিসহ পূর্ণ ব্যাকআপ — এক গ্রুপ করে, মাঝে বিরতি দিয়ে
   setTimeout(async () => {
     try {
-      const list = await call(api.getThreadList.bind(api), SETTINGS.MAX_GROUPS_ON_LOAD, null, ["INBOX"]);
-      const groups = (list || []).filter((t) => t.isGroup);
-      for (const t of groups) {
-        const tid = String(t.threadID);
-        if (readSnap(tid)) continue;
-        try { await takeFullSnapshot(api, tid); } catch (_) {}
-        await new Promise((r) => setTimeout(r, SETTINGS.SNAPSHOT_DELAY_MS));
+      const ids = ((global.data && global.data.allThreadID) || []).map(String).filter((t) => t.length > 16);
+      let done = 0;
+      for (const tid of ids) {
+        if (done >= SETTINGS.MAX_GROUPS_ON_LOAD) break;
+        const old = readSnap(tid);
+        if (old && old.full !== false) continue; // পূর্ণ ব্যাকআপ আছে
+        try {
+          const info = await getThreadInfo(api, tid);
+          if (info && info.isGroup !== false) {
+            const keepName = old && old.name; // আগে সেভ করা নামই ভরসা (চেঞ্জের মাঝে পড়লে ভুল নাম ঢুকবে না)
+            const snap = await takeFullSnapshot(api, tid, info);
+            if (snap && keepName) { snap.name = keepName; }
+            if (snap) { snap.full = true; writeSnap(tid, snap); }
+            done++;
+          }
+        } catch (_) {}
+        await sleepMs(SETTINGS.SNAPSHOT_DELAY_MS);
       }
-      console.log(`[juwelGuard] Backup ready for ${groups.length} group(s).`);
+      console.log(`[juwelGuard] Full backup ready for ${done} group(s).`);
     } catch (e) {
       console.log("[juwelGuard] onLoad snapshot skipped:", e && e.message);
     }
-  }, 10 * 60 * 1000); // লগইনের ১০ মিনিট পর, আগে না
+  }, SETTINGS.FULL_SNAPSHOT_START_MS);
 };
 
 // ───────────────────────── মূল ইভেন্ট হ্যান্ডলার ─────────────────────────
@@ -214,6 +260,11 @@ module.exports.run = async function ({ api, event }) {
     const type = event.logMessageType || event.type;
     const data = event.logMessageData || {};
     const botID = String(api.getCurrentUserID());
+
+    // ⚠️ কোনো await এর আগেই চেঞ্জের আগের অবস্থা ক্যাশ থেকে ধরে রাখি
+    const pre = cachedThread(threadID);
+    const preName = pre.threadName || "";
+    const preAdmins = idsOf(pre.adminIDs);
 
     // বটকে কোনো গ্রুপে অ্যাড করলে ব্যাকআপ নাও
     if (type === "log:subscribe") {
@@ -235,17 +286,24 @@ module.exports.run = async function ({ api, event }) {
     // বটের নিজের রিস্টোর থেকে তৈরি ইভেন্ট → ইগনোর
     if (isLocked(threadID, field) && author === botID) return;
 
-    const snap = readSnap(threadID);
+    let snap = readSnap(threadID);
 
-    // ব্যাকআপ না থাকলে: এখনকার অবস্থাটাই ব্যাকআপ হিসেবে রাখো (রিভার্ট করার মতো আগের কিছু নেই)
+    // ব্যাকআপ ফাইল না থাকলে (নতুন গ্রুপ / হোস্টে ফাইল মুছে গেছে): আগের নাম মেমোরি-ক্যাশ থেকে নিই
+    if (!snap && field === "name" && preName) {
+      snap = { name: preName, emoji: null, color: null, hasImage: false, full: false, savedAt: Date.now() };
+      writeSnap(threadID, snap);
+    }
+    // আগের কিছুই নেই → এখনকার অবস্থাটাই ব্যাকআপ (রিভার্ট করার মতো কিছু নেই)
     if (!snap) {
       await takeFullSnapshot(api, threadID).catch(() => {});
       return;
     }
 
-    const info = await getThreadInfo(api, threadID);
-    const adminIDs = ((info && info.adminIDs) || []).map((a) => String(a.id || a));
-    const botIsAdmin = adminIDs.includes(botID);
+    // getThreadInfo ব্যর্থ হলেও (রেট-লিমিট/এরর) যেন রিস্টোর থামে না — ক্যাশের অ্যাডমিন লিস্ট ব্যবহার হবে
+    const info = await getThreadInfo(api, threadID).catch(() => null);
+    const liveAdmins = idsOf(info && info.adminIDs);
+    const adminIDs = liveAdmins.length ? liveAdmins : preAdmins;
+    const botIsAdmin = adminIDs.includes(botID); // বট অ্যাডমিন না হলেও নাম/ছবি ফেরানো হবে; শুধু কিক হবে না
     const exempt = isExemptUser(api, author, adminIDs);
 
     // ───── ছাড়প্রাপ্ত (বট / বট-অ্যাডমিন / গ্রুপ-অ্যাডমিন) → নতুনটাই ব্যাকআপ ─────
@@ -282,19 +340,27 @@ module.exports.run = async function ({ api, event }) {
     // ===== নাম / ফটো: ১) ব্যাকআপ ফেরাও ২) ওয়ার্নিং ৩) ৩ সেকেন্ড পর কিক ৪) কিক-নোটিশ =====
     if (field === "name" || field === "image") {
       const kind = field === "name" ? "name" : "photo";
-      const doKick = (field === "name" ? SETTINGS.KICK_ON_NAME : SETTINGS.KICK_ON_PHOTO) && botIsAdmin;
+      const doKick = (field === "name" ? SETTINGS.KICK_ON_NAME : SETTINGS.KICK_ON_PHOTO) && botIsAdmin && !!author;
+      const oldName = snap.name || preName;
 
-      // ১) ব্যাকআপ ফিরিয়ে আনা
-      if (field === "name") {
-        lock(threadID, "name");
-        await call(api.setTitle.bind(api), snap.name || "", threadID).catch(() => {});
-      } else if (snap.hasImage && fs.existsSync(imgFile(threadID))) {
-        lock(threadID, "image");
-        await call(api.changeGroupImage.bind(api), fs.createReadStream(imgFile(threadID)), threadID).catch(() => {});
+      // ১) ব্যাকআপ ফিরিয়ে আনা (ব্যর্থ হলে কয়েকবার চেষ্টা)
+      let restored = false;
+      for (let i = 1; i <= SETTINGS.RESTORE_RETRIES && !restored; i++) {
+        try {
+          if (field === "name") {
+            if (!oldName) break; // ফেরানোর মতো নাম নেই
+            lock(threadID, "name");
+            await call(api.setTitle.bind(api), oldName, threadID);
+            restored = true;
+          } else if (snap.hasImage && fs.existsSync(imgFile(threadID))) {
+            lock(threadID, "image");
+            await call(api.changeGroupImage.bind(api), fs.createReadStream(imgFile(threadID)), threadID);
+            restored = true;
+          } else break; // ছবির ব্যাকআপ নেই
+        } catch (_) { await sleepMs(2000); }
       }
-
       // ২) ওয়ার্নিং
-      await call(api.sendMessage.bind(api), noticeWarn(kind, who, snap.name || "—", doKick), threadID).catch(() => {});
+      await call(api.sendMessage.bind(api), noticeWarn(kind, who, oldName || "—", doKick, restored), threadID).catch(() => {});
 
       // ৩) কিক
       let kicked = false;
