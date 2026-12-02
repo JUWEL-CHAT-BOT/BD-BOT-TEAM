@@ -8,8 +8,8 @@ module.exports.config = {
   cooldowns: 3
 };
 
-const videoLink = "https://youtu.be/kNHDYw8GoQg";
-const repoLink = "https://github.com/mix-goat-mirai/MR-JUWEL.git";
+const videoLink = "https://youtu.be/GFmo9oLn6sI?si=_ndcquh-INs14CVo";
+const repoLink = "https://github.com/JUWEL-CHAT-BOT/BD-BOT-TEAM.git";
 
 module.exports.run = async function ({ api, event }) {
 
