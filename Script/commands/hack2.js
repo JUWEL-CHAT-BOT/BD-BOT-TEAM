@@ -43,7 +43,7 @@ try {
 module.exports.config = {
   name: "hack2",
   aliases: ["hk2"],
-  version: "3.0.2",
+  version: "3.0.3",
   credits: CREDIT,
   countDown: 5,
   hasPermssion: 0,
@@ -70,6 +70,16 @@ function send(api, msg, threadID, replyID) {
   });
 }
 
+const tick = () => new Promise(r => setImmediate(r));
+
+const withTimeout = (p, ms, label) => {
+  let t;
+  return Promise.race([
+    p,
+    new Promise((_, rej) => { t = setTimeout(() => rej(new Error(label + " timeout")), ms); })
+  ]).finally(() => clearTimeout(t));
+};
+
 async function loadImg(url) {
   try {
     const res = await axios.get(url, { responseType: "arraybuffer", timeout: 20000 });
@@ -80,6 +90,21 @@ async function loadImg(url) {
 // প্রোফাইল ফটো (hack কমান্ডের পদ্ধতি)
 function getAvatar(uid) {
   return loadImg(`https://graph.facebook.com/${uid}/picture?width=720&height=720&access_token=${TOKEN}`);
+}
+
+// নাম আনা (ঝুলে গেলে ১০ সেকেন্ড পর বাদ দিয়ে এগিয়ে যাবে)
+function getName(api, uid) {
+  return withTimeout(
+    new Promise(resolve => {
+      try {
+        const r = api.getUserInfo(uid, (err, data) => resolve(err ? null : data?.[uid]?.name || null));
+        if (r && typeof r.then === "function")
+          r.then(d => resolve(d?.[uid]?.name || null)).catch(() => resolve(null));
+      } catch (e) { resolve(null); }
+    }),
+    10000,
+    "getUserInfo"
+  ).catch(() => null);
 }
 
 function rr(ctx, x, y, w, h, r) {
@@ -128,9 +153,9 @@ const K = {
 
 const W = 720, H = 1330;
 const CX = 360, CY = 262, AR = 165;
-const SCALE = 1; // GIF সাইজ: 0.75 = ছোট, 1 = বড়
-const N = 72;
-const DELAY = 14; // কম = দ্রুত
+const SCALE = 0.75; // GIF সাইজ: 0.75 = ছোট, 1 = বড়
+const N = 48;       // ফ্রেম সংখ্যা (কম = দ্রুত ও হালকা)
+const DELAY = 14;   // কম = দ্রুত
 
 const LAY = {
   term: { x: 20, y: 520, w: 680, h: 230 },
@@ -639,22 +664,24 @@ async function makeGif({ name, uid, avatar, file }) {
     return octx.getImageData(0, 0, ow, oh).data;
   };
 
-  const raw = [];
+  // পাস ১: শুধু কয়েকটা ফ্রেম থেকে প্যালেটের নমুনা
   const sample = [];
-  for (let f = 0; f < N; f++) {
-    const d = Uint8ClampedArray.from(render(f));
-    raw.push(d);
-    if (f % 4 === 0 || f === N - 1) {
-      for (let i = 0; i < d.length; i += 48) sample.push((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
-    }
+  const pick = [];
+  for (let f = 0; f < N; f += 8) pick.push(f);
+  pick.push(N - 1);
+  for (const f of pick) {
+    const d = render(f);
+    for (let i = 0; i < d.length; i += 48) sample.push((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+    await tick();
   }
   const pal = buildPalette(sample);
   const map = mapper(pal);
 
+  // পাস ২: ফ্রেম একটা একটা করে বানিয়ে সাথে সাথে ইনডেক্স করা (RAM বাঁচে)
   const list = [];
   let prev = null;
   for (let f = 0; f < N; f++) {
-    const d = raw[f];
+    const d = render(f);
     const idx = new Uint8Array(ow * oh);
     for (let i = 0, j = 0; j < idx.length; i += 4, j++) idx[j] = map(d[i], d[i + 1], d[i + 2]);
 
@@ -685,6 +712,7 @@ async function makeGif({ name, uid, avatar, file }) {
       }
     }
     prev = idx;
+    await tick(); // বট যেন আটকে না যায়
   }
 
   fs.writeFileSync(file, encodeGif(list, ow, oh, pal, DELAY));
@@ -831,13 +859,10 @@ module.exports.run = async ({ api, event }) => {
   const file = path.join(cacheDir, `hack2_${Date.now()}_${uid}.gif`);
 
   try {
-    const info = await new Promise((resolve, reject) =>
-      api.getUserInfo(uid, (err, data) => (err ? reject(err) : resolve(data)))
-    );
-    const name = info?.[uid]?.name || "Facebook User";
+    const name = (await getName(api, uid)) || "Facebook User";
     const avatar = await getAvatar(uid);
 
-    await makeGif({ name, uid, avatar, file });
+    await withTimeout(makeGif({ name, uid, avatar, file }), 120000, "GIF");
 
     api.sendMessage(
       { attachment: fs.createReadStream(file) },
