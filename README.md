@@ -1,6 +1,6 @@
 <!-- ═══════════════ NEW VIDEO: HOW TO CREATE & RUN MESSENGER BOT ═══════════════ -->
 <p align="center">
-  <a href="https://youtu.be/kNHDYw8GoQg">
+  <a href="https://youtu.be/GFmo9oLn6sI?si=_ndcquh-INs14CVo">
     <img src="assets/bot-create-thumbnail.png" alt="কিভাবে Messenger Bot বানাবেন ও রান দিবেন? GitHub + Railway + Facebook" width="100%"/>
   </a>
 </p>
