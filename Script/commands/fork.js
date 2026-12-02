@@ -1,6 +1,6 @@
 module.exports.config = {
  name: "fork",
- version: "2.1.0",
+ version: "2.2.0",
  hasPermssion: 0,
  credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
  description: "Stable fork system with live GitHub stats card",
@@ -9,9 +9,13 @@ module.exports.config = {
  cooldowns: 3,
 };
 
-const OWNER = "mix-goat-mirai";
-const REPO = "MR-JUWEL";
-const repoLink = `https://github.com/${OWNER}/${REPO}`;
+const REPOS = [
+ { owner: "JUWEL-CHAT-BOT", repo: "BD-BOT-TEAM" },
+];
+
+const SETUP_VIDEOS = [
+ "https://youtu.be/GFmo9oLn6sI",
+];
 
 module.exports.run = async function({ api, event }) {
 
@@ -24,8 +28,15 @@ module.exports.run = async function({ api, event }) {
 ━━━━━━━━━━━━━━━━━━━━━━
 `;
 
- const setupVideo = "https://youtu.be/kNHDYw8GoQg";
- const linkMsg = `📌 𝗥𝗘𝗣𝗢 𝗟𝗜𝗡𝗞:\n${repoLink}\n\n🎬 𝗦𝗘𝗧-𝗨𝗣 𝗩𝗜𝗗𝗘𝗢:\n${setupVideo}`;
+ const repoLinks = REPOS
+  .map((r, i) => `${i + 1}. https://github.com/${r.owner}/${r.repo}`)
+  .join("\n");
+
+ const videoLinks = SETUP_VIDEOS
+  .map((v, i) => `${i + 1}. ${v}`)
+  .join("\n");
+
+ const linkMsg = `📌 𝗥𝗘𝗣𝗢 𝗟𝗜𝗡𝗞:\n${repoLinks}\n\n🎬 𝗦𝗘𝗧-𝗨𝗣 𝗩𝗜𝗗𝗘𝗢:\n${videoLinks}`;
 
  return api.sendMessage(msg + "\n" + linkMsg, event.threadID, event.messageID);
 };
