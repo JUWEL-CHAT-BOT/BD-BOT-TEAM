@@ -8,8 +8,77 @@
 <p align="center"><b>▶️ ছবিতে ক্লিক করে YouTube টিউটোরিয়াল দেখুন — কিভাবে Messenger Bot বানাবেন ও রান দিবেন</b><br/>Click the image above to watch the step-by-step tutorial on YouTube.</p>
 
 <p align="center">
-  <a href="https://www.youtube.com/@BdBotTame"><img alt="BD Bot Team YouTube Channel" src="https://img.shields.io/badge/YouTube-BD_Bot_Team-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://www.youtube.com/@BdBotTeam"><img alt="BD Bot Tame YouTube Channel" src="https://img.shields.io/badge/YouTube-BD_Bot_Team-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
+
+---
+
+<!-- ═══════════════ AUTO COOKIE + AUTO LOGIN ═══════════════ -->
+<p align="center">
+  <img src="assets/auto-cookie-banner.svg" alt="RIYA CHAT BOT — Auto Cookie — Auto Facebook Login" width="85%"/>
+</p>
+
+<h1 align="center">🍪 AUTO COOKIE &amp; AUTO LOGIN</h1>
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=20&duration=2600&pause=800&color=FFD200&center=true&vCenter=true&width=820&lines=%F0%9F%8D%AA+Auto+Cookie+%E2%80%94+Session+Always+Fresh;%F0%9F%94%90+Auto+Facebook+Login+When+Logged+Out;%F0%9F%9B%A1%EF%B8%8F+Cookie+Guardian+%E2%80%94+Zero+Downtime" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/🍪_AUTO_COOKIE-ENABLED-ffb300?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/🔐_AUTO_LOGIN-READY-00e676?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/🛡️_COOKIE-GUARDIAN-7c4dff?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/♻️_AUTO-REFRESH-00b2ff?style=for-the-badge"/>
+</p>
+
+<table align="center">
+<tr>
+<td align="center" width="33%">
+
+### 🍪 Auto Cookie
+ব্রাউজার থেকে ফেসবুক. কুকি নিজে নিয়ে `appstate.json` সবসময় নতুন রাখে।
+
+</td>
+<td align="center" width="33%">
+
+### 🔐 Auto Login
+আইডি লগআউট হলে ইমেইল/নম্বর ও পাসওয়ার্ড দিয়ে নিজে লগইন করে নতুন কুকি নেয়।
+
+</td>
+<td align="center" width="33%">
+
+### ♻️ Self Recovery
+বটের লগে সেশন মরলে সাথে সাথে কুকি রিফ্রেশ, দরকারে বট রিস্টার্ট।
+
+</td>
+</tr>
+</table>
+
+<h2 align="center">⚙️ কীভাবে চালু করবেন</h2>
+
+<h3 align="center">📂 <code>config.json</code> ফাইল খুলুন → <code>PREFIX</code>-এর ঠিক নিচে</h3>
+
+<h3 align="center">👇 এই ঘরগুলোতে আপনার <b>নম্বর / জিমেইল</b> আর <b>পাসওয়ার্ড</b> দিন 👇</h3>
+
+```json
+"PREFIX": ".",
+"usePrefix": true,
+"FB_EMAIL": "এখানে নম্বর অথবা জিমেইল দিন",
+"FB_PASSWORD": "এখানে পাসওয়ার্ড দিন",
+```
+
+<h2 align="center">📂 <code>appstate.json</code> ফাঁকা রাখুন</h2>
+
+<h3 align="center">ফাইলের ভেতরে শুধু এটুকু লিখে রাখুন 👇</h3>
+
+```json
+[]
+```
+
+<h2 align="center">✅ ব্যস, এতটুকুই!</h2>
+
+<h3 align="center">বট নিজে আইডি লগইন করে কুকি নিয়ে নেবে — অটো কুকি হয়ে যাবে।<br/>
+<code>appstate.json</code>-এ আর কুকি অ্যাড করা লাগবে না।</h3>
 
 ---
 
@@ -66,141 +135,14 @@
 
 ---
 
-<!-- ═══════════════ AUTO COOKIE + AUTO LOGIN ═══════════════ -->
-<p align="center">
-  <img src="assets/auto-cookie-banner.svg" alt="RIYA CHAT BOT — Auto Cookie — Auto Facebook Login" width="85%"/>
-</p>
-
-<h1 align="center">🍪 AUTO COOKIE &amp; AUTO LOGIN</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=20&duration=2600&pause=800&color=FFD200&center=true&vCenter=true&width=820&lines=%F0%9F%8D%AA+Auto+Cookie+%E2%80%94+Session+Always+Fresh;%F0%9F%94%90+Auto+Facebook+Login+When+Logged+Out;%F0%9F%9B%A1%EF%B8%8F+Cookie+Guardian+%E2%80%94+Zero+Downtime" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/🍪_AUTO_COOKIE-ENABLED-ffb300?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🔐_AUTO_LOGIN-READY-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🛡️_COOKIE-GUARDIAN-7c4dff?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/♻️_AUTO-REFRESH-00b2ff?style=for-the-badge"/>
-</p>
-
-<table align="center">
-<tr>
-<td align="center" width="25%">
-
-### 🍪 Auto Cookie
-ব্রাউজার থেকে ফেসবুক. কুকি নিজে নিয়ে `appstate.json` সবসময় নতুন রাখে।
-
-</td>
-<td align="center" width="25%">
-
-### 🔐 Auto Login
-আইডি লগআউট হলে ইমেইল/নম্বর ও পাসওয়ার্ড দিয়ে নিজে লগইন করে নতুন কুকি নেয়।
-
-</td>
-<td align="center" width="25%">
-
-### 🔑 2FA Ready
-Authenticator সিক্রেট কী দিলে 2FA কোডও নিজে বসিয়ে দেয়।
-
-</td>
-<td align="center" width="25%">
-
-### ♻️ Self Recovery
-বটের লগে সেশন মরলে সাথে সাথে কুকি রিফ্রেশ, দরকারে বট রিস্টার্ট।
-
-</td>
-</tr>
-</table>
-
-### ⚙️ কীভাবে চালু করবেন
-
-| ধাপ | কাজ |
-|:---|:---|
-| 1️⃣ | `guardian/` ফোল্ডারের ৫টা ফাইল রিপোতে থাকতে হবে |
-| 2️⃣ | হোস্টের **Environment Variables**-এ দিন: `FB_EMAIL`, `FB_PASSWORD`, `FB_TOTP_SECRET` *(2FA থাকলে)* |
-| 3️⃣ | হোস্টে একবার চালান: `npm i --no-save playwright && npx playwright install chromium` |
-| 4️⃣ | Start Command দিন: `node guardian/start.js` |
-
-> ⚠️ **নিরাপত্তা:** পাসওয়ার্ড কখনো `guardian/AUTO_COOKIE.js`-এ লিখে GitHub-এ কমিট করবেন না। হোস্টের Variables-এ দিন।
->
-> 🧠 ফেসবুক ক্যাপচা বা পরিচয় যাচাই চাইলে অটো-লগইন থেমে যায়, তখন নিজে যাচাই শেষ করতে হবে।
-
----
-
 <!-- ═══════════════ RENDER AUTO KEEP-ALIVE ═══════════════ -->
 <p align="center">
   <img src="assets/render-keepalive-banner.svg" alt="RIYA CHAT BOT — Render Auto Keep-Alive — No UptimeRobot Needed" width="85%"/>
 </p>
 
-<h1 align="center">🌐 RENDER AUTO KEEP-ALIVE</h1>
+<h1 align="center">🚫 Render-এ রান দিলে আপটাইম অ্যাড করা লাগবে না</h1>
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=20&duration=2600&pause=800&color=00FFA3&center=true&vCenter=true&width=820&lines=%E2%9C%85+Just+Deploy+On+Render+%E2%80%94+Bot+Never+Sleeps;%F0%9F%9A%AB+No+UptimeRobot+Needed;%F0%9F%94%81+Bot+Pings+Itself+Every+4+Minutes;%E2%9A%A1+One+File+%E2%80%94+Zero+Extra+Setup" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/🌐_RENDER-24%2F7_ONLINE-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🚫_UPTIMEROBOT-NOT_NEEDED-ff4d6d?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/🔁_SELF-PING-00b2ff?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/⚙️_SETUP-1_MINUTE-ffd200?style=for-the-badge"/>
-</p>
-
-Render-এর ফ্রি প্ল্যানে ১৫ মিনিট কেউ ঢুকলে সার্ভিস ঘুমিয়ে যায় — আগে তাই **UptimeRobot-এ Render-এর লিংক অ্যাড** করতে হতো। এখন আর লাগবে না! বট নিজেই নিজের লিংকে নিয়মিত পিং পাঠিয়ে সারাক্ষণ জেগে থাকে।
-
-<table align="center">
-<tr>
-<td align="center" width="25%">
-
-### 🔗 Auto Link
-Render নিজে যে লিংক দেয় (`RENDER_EXTERNAL_URL`) বট সেটা নিজেই খুঁজে নেয় — লিংক কপি-পেস্ট করতে হয় না।
-
-</td>
-<td align="center" width="25%">
-
-### 🔁 Self Ping
-প্রতি **৪ মিনিটে** নিজের লিংকে রিকুয়েস্ট পাঠায়, তাই ১৫ মিনিটের স্লিপ কখনো আসে না।
-
-</td>
-<td align="center" width="25%">
-
-### 🚫 No UptimeRobot
-আলাদা কোনো ওয়েবসাইট বা মনিটরে লিংক অ্যাড করার ঝামেলা নেই।
-
-</td>
-<td align="center" width="25%">
-
-### 🛡️ Safe Fallback
-লোকাল / Railway / Heroku-তে চালালে নিজে বন্ধ থাকে, বট আগের মতোই চলে।
-
-</td>
-</tr>
-</table>
-
-### ⚙️ Render-এ কীভাবে চালু করবেন
-
-| ধাপ | কাজ |
-|:---|:---|
-| 1️⃣ | `JuwelKeepalive.js` ফাইলটা রিপোতে `Juwel.js`-এর পাশে থাকতে হবে |
-| 2️⃣ | Render → আপনার সার্ভিস → **Settings** → **Build & Deploy** |
-| 3️⃣ | **Start Command** এ লিখুন: `node JuwelKeepalive.js` |
-| 4️⃣ | **Save Changes** → **Manual Deploy → Deploy latest commit** |
-| 5️⃣ | লগে `[KEEPALIVE] ... (200)` দেখলেই কাজ হচ্ছে ✅ — UptimeRobot-এ আর কিছু করতে হবে না |
-
-> 🍪 **Auto Cookie (Guardian) ও চালাতে চাইলে:** Start Command একই থাকবে (`node JuwelKeepalive.js`), শুধু Render-এর **Environment Variables**-এ `USE_GUARDIAN` = `1` দিন। তাহলে Keep-Alive + Auto Cookie দুটোই একসাথে চলবে।
->
-> ℹ️ Render ফ্রি প্ল্যানে মাসে ৭৫০ ঘণ্টা পাওয়া যায় — একটা বট ২৪/৭ চালানোর জন্য এটাই যথেষ্ট, তাই একই অ্যাকাউন্টে একটার বেশি সার্ভিস চালাবেন না।
-
-<details>
-<summary><b>🔧 Environment Variables (ঐচ্ছিক)</b></summary>
-
-| Variable | কাজ |
-|:---|:---|
-| `KEEPALIVE_URL` | অটো লিংক না পেলে নিজের Render লিংক দিন |
-| `KEEPALIVE_INTERVAL_MS` | পিংয়ের সময় (ডিফল্ট `240000` = ৪ মিনিট) |
-| `USE_GUARDIAN` | `1` দিলে Auto Cookie Guardian-সহ চালু হয় |
-
-</details>
+<h2 align="center">✅ শুধু Deploy করুন — বট নিজেই সারাক্ষণ জেগে থাকবে</h2>
 
 ---
 
@@ -227,16 +169,25 @@ Render নিজে যে লিংক দেয় (`RENDER_EXTERNAL_URL`) ব
 | 🚨 **ALERT** | আইডি লক/সেশন সমস্যা ধরা পড়লে |
 | ✅ **BACK ONLINE** | সমস্যা মিটে বট ঠিকভাবে চললে |
 
-### ⚙️ কীভাবে চালু করবেন
+<h2 align="center">⚙️ কীভাবে চালু করবেন</h2>
 
-| ধাপ | কাজ |
-|:---|:---|
-| 1️⃣ | Telegram-এ **@BotFather** থেকে বট বানিয়ে **Token** নিন |
-| 2️⃣ | সেই বটকে একবার `/start` দিন এবং আপনার **Chat ID** নিন |
-| 3️⃣ | `config.json`-এর `JUWEL_ALERT` অংশে `TG_TOKEN` ও `TG_CHAT` বসান *(অথবা হোস্টের Variables-এ `JUWEL_TG_TOKEN`, `JUWEL_TG_CHAT`)* |
-| 4️⃣ | বট চালু করে `juwelalert test` দিন — Telegram-এ টেস্ট নোটিশ আসবে |
+<h3 align="center">📂 <code>config.json</code> ফাইল খুলুন → একদম নিচে <code>JUWEL_ALERT</code> অংশে</h3>
 
-> ⚠️ **নিরাপত্তা:** Telegram Token কখনো পাবলিক GitHub-এ কমিট করবেন না। হোস্টের **Environment Variables** ব্যবহার করুন।
+<h3 align="center">👇 এই দুই জায়গায় <b>বট ফাদারের টোকেন</b> আর <b>আপনার ইউজার আইডি (Chat ID)</b> দিন 👇</h3>
+
+```json
+"JUWEL_ALERT": {
+    "TG_TOKEN": "এখানে বট ফাদারের টোকেন দিন",
+    "TG_CHAT": "এখানে আপনার টেলিগ্রাম ইউজার আইডি (Chat ID) দিন"
+}
+```
+
+<h3 align="center">🤖 টোকেন কোথায় পাবেন? — Telegram-এ <b>@BotFather</b> থেকে বট বানালেই টোকেন দেবে</h3>
+<h3 align="center">🆔 ইউজার আইডি কোথায় পাবেন? — নিজের বটকে একবার <code>/start</code> দিন, তারপর <b>@userinfobot</b> থেকে আপনার আইডি নিন</h3>
+
+<h2 align="center">✅ এরপর বট চালিয়ে <code>juwelalert test</code> দিন — Telegram-এ টেস্ট নোটিশ আসবে</h2>
+
+> ⚠️ **নিরাপত্তা:** টোকেন কখনো পাবলিক GitHub-এ কমিট করবেন না। রিপো প্রাইভেট রাখুন, অথবা হোস্টের **Environment Variables**-এ `JUWEL_TG_TOKEN` ও `JUWEL_TG_CHAT` দিন।
 
 ---
 
@@ -250,6 +201,7 @@ Render নিজে যে লিংক দেয় (`RENDER_EXTERNAL_URL`) ব
 <p align="center">
   <a href="https://wa.me/8801943488192?text=Assalamualaikum%20Admin%20Need%20Help%20Please"><img src="assets/whatsapp.svg" alt="WhatsApp" width="240"/></a>
   <a href="https://t.me/mrjuwel2025"><img src="assets/telegram.svg" alt="Telegram" width="240"/></a>
+  <a href="https://t.me/bdbotteam2"><img src="assets/telegram-group.svg" alt="Telegram Group" width="240"/></a>
   <a href="https://fb.com/mrjuwel777"><img src="assets/facebook.svg" alt="Facebook" width="240"/></a>
 </p>
 <p align="center">
@@ -261,345 +213,61 @@ Render নিজে যে লিংক দেয় (`RENDER_EXTERNAL_URL`) ব
 ---
 
 
-<h1 align="center">🚀 PROJECT STATUS</h1>
+<h1 align="center">⚡ QUICK START</h1>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/VERSION-4.0-00c6ff?style=for-the-badge&logo=semver&logoColor=white"/>
-  <img src="https://img.shields.io/badge/PLATFORM-MESSENGER-0084ff?style=for-the-badge&logo=messenger&logoColor=white"/>
-  <img src="https://img.shields.io/badge/STATUS-ACTIVE-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/UPTIME-24%2F7-00e676?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/RENDER-KEEP--ALIVE-00ffa3?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/LICENSE-MIT-ffd200?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/NODE.JS-%E2%89%A522-68a063?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-</p>
+<h3 align="center">মাত্র ৩টা কমান্ডে বট চালু 👇</h3>
 
-<table align="center">
-<tr>
-<td align="center"><h2>260+</h2><b>Commands</b></td>
-<td align="center"><h2>15+</h2><b>No-Prefix Triggers</b></td>
-<td align="center"><h2>10+</h2><b>Event Handlers</b></td>
-<td align="center"><h2>25+</h2><b>Banner / Frame Makers</b></td>
-<td align="center"><h2>10+</h2><b>AI Tools</b></td>
-</tr>
-</table>
+```bash
+git clone https://github.com/BD-BOT-TEAM-444/MR-JUWEL.git
+cd MR-JUWEL
+npm install && npm start
+```
+
+> ⚠️ Node.js **22 বা তার বেশি** লাগবে। সবসময় `npm start` দিয়ে চালান।
+> রান করার আগে `config.json`-এ `FB_EMAIL`, `FB_PASSWORD` ও `ADMINBOT` / `DEVELOPER`-এ আপনার UID দিন।
 
 ---
 
-<h1 align="center">📌 ABOUT BOT</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&duration=2000&pause=800&color=FF4D4D&center=true&vCenter=true&width=700&lines=Automation+System;Group+%26+Inbox+Control;Smart+AI+Features;Hybrid+Mirai+%2B+Goat+Engine" />
-</p>
-
-<h3 align="center">
-  <b>RIYA CHAT BOT</b> একটি advanced Messenger automation system যা<br/>
-  group এবং inbox <b>smartভাবে control</b> করে। 🎯
-</h3>
-
----
-
-<h1 align="center">✨ FEATURES</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=18&duration=2000&pause=800&color=00FF88&center=true&vCenter=true&width=820&lines=Auto+Reply+System;Quiz+%26+Games;Economy+System;Admin+Tools;Media+Downloader;No+Prefix+Auto+Triggers;Inbox+%2B+Group+Control;AI+Image+%26+Photo+Tools" />
-</p>
-
-<table align="center">
-<tr>
-<td align="center" width="33%">
-
-### 🤖 Auto Reply
-Auto-response system + AI auto-teach chat with typing effect।
-
-</td>
-<td align="center" width="33%">
-
-### 🎮 Quiz & Games
-Bangla quiz, casino, Bầu Cua — Messenger-এই, কোনো ইনস্টলেশন ছাড়াই!
-
-</td>
-<td align="center" width="33%">
-
-### 💰 Economy
-Daily coins + streak bonus, Rank card, EXP/Level সিস্টেম।
-
-</td>
-</tr>
-<tr>
-<td align="center">
-
-### 👥 Group Management
-Add/kick/lock/tag/rename/emoji/image — সব এক জায়গায়।
-
-</td>
-<td align="center">
-
-### 📥 Media Downloader
-YouTube, Facebook, TikTok সহ **HD ভিডিও ও অডিও** ডাউনলোড।
-
-</td>
-<td align="center">
-
-### ⚡ Fast Response
-হাই-স্পিড রেসপন্স ইঞ্জিন + Auto reconnect।
-
-</td>
-</tr>
-<tr>
-<td align="center">
-
-### 🖼️ Photo Editing
-4K upscale, AI edit, art style — আলাদা অ্যাপ লাগবে না।
-
-</td>
-<td align="center">
-
-### 🎨 Image Generation
-Text-to-image: Flux, Pollinations ও GPT-gen।
-
-</td>
-<td align="center">
-
-### 😂 Fun Commands
-Slap, hug, pet, jail, meme template — **শত শত** ফান কমান্ড!
-
-</td>
-</tr>
-<tr>
-<td align="center">
-
-### ⚡ No Prefix
-`/` ছাড়াই শব্দ/ইমোজি লিখলেই বট রেসপন্স করে।
-
-</td>
-<td align="center">
-
-### 📥 Inbox Support
-ইনবক্সেও কমান্ড কাজ করে + অ্যাডমিন ইনবক্স ফরওয়ার্ড।
-
-</td>
-<td align="center">
-
-### 🛡️ Security Shield
-Anti-flood, anti-spam ban, anti-out, anti-join, Guardian।
-
-</td>
-</tr>
-<tr>
-<td align="center">
-
-### 🔀 Hybrid Engine
-Mirai + GoatBot কমান্ড/ইভেন্ট একসাথে।
-
-</td>
-<td align="center">
-
-### 🕌 Islamic Pack
-Ramadan auto-time, সূরা, Islamic video।
-
-</td>
-<td align="center">
-
-### 🌐 24/7 Uptime
-Render-এ Self Keep-Alive — UptimeRobot ছাড়াই সারাক্ষণ অনলাইন।
-
-</td>
-</tr>
-</table>
-
-### 🔥 Quick Highlights
-
-**• Auto Chat** — Enjoy automatic and seamless conversations through natural language processing.<br/>
-**• Photo Editing** — Edit professional quality photos using our advanced commands, no additional apps needed.<br/>
-**• Image Generation** — Create unique images using our cutting-edge text-to-image technology.<br/>
-**• Video Downloader** — Download HD videos from YouTube, Facebook, TikTok and other platforms.<br/>
-**• Interactive Games** — Play fun games directly in messenger, no installation hassle!<br/>
-**• Fun Commands** — Surprise your friends with hundreds of fun commands!
-
----
-
-<h1 align="center">⚡ NO PREFIX SYSTEM</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=18&duration=2200&pause=800&color=FFD200&center=true&vCenter=true&width=820&lines=Type+a+word+%E2%80%94+bot+replies+instantly;No+%2F+needed;Emoji+triggers+%F0%9F%91%80+%F0%9F%98%85;Auto+voice+%2B+auto+reaction+%2B+auto+reply" />
-</p>
-
-প্রিফিক্স (`/`) ছাড়াই এই কমান্ডগুলো নিজে থেকে কাজ করে — শুধু মেসেজে ট্রিগার লিখলেই হবে।
-
-| Trigger / Command | কাজ |
-|:---:|:---|
-| `jwl` | "জুয়েল" লিখলে ☠️ রিয়েক্ট দেয় |
-| `autoreplybot` | নির্দিষ্ট ট্রিগার শব্দে অটো-রিপ্লাই |
-| `autovoice` | অটো ভয়েস রিপ্লাই |
-| `baby` | AI auto-teach চ্যাট + typing effect |
-| `Gan` | প্রিফিক্স ছাড়াই র‍্যান্ডম গান |
-| `umma` · `night` · `women` | ফান অটো-রেসপন্স |
-| `👀` · `😅` | ইমোজি দিলে টেক্সট + ভিডিও রিপ্লাই |
-| `salam` | সালামের অটো রিপ্লাই |
-| `hi` | হাই স্টিকার রিপ্লাই |
-| `bot` | "Bot" বললে র‍্যান্ডম ফান রিপ্লাই |
-| `fixspam` | স্প্যামার অটো-ডিটেক্ট ও ব্যান |
-| `autoseen` | টাইমারসহ অটো সিন |
-| `autodl` | লিংক দিলে অটো ডাউনলোড |
-| `shortcut` | কাস্টম শর্টকাট রিপ্লাই |
-| `prefix` | প্রিফিক্স, ওনার ইনফো ও স্ট্যাটস দেখায় |
-
----
-
-<h1 align="center">📥 INBOX SUPPORT</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=18&duration=2200&pause=800&color=00B2FF&center=true&vCenter=true&width=820&lines=Works+in+Groups+AND+Inbox;allowInbox+%3A+true;Admin+inbox+forward;Send+messages+to+groups" />
-</p>
-
-- ✅ `allowInbox: true` — বট ইনবক্সেও কমান্ড রিসিভ করে
-- 📨 **Anti-Gali** সিস্টেম — গালি ডিটেক্ট হলে Bot Admin-কে **ইনবক্সে ফরওয়ার্ড** করে
-- 📣 `notice` — সব গ্রুপে একসাথে নোটিশ (টেক্সট / ছবি / ভিডিও / অডিও / ফাইল)
-- 💬 `sendsms` · `outall` — নির্দিষ্ট বা সব গ্রুপে মেসেজ পাঠান
-- 🤝 `acp` · `listfriend` · `friends` — ফ্রেন্ড রিকোয়েস্ট ও ফ্রেন্ড লিস্ট ম্যানেজ
-- ⏳ `pending` · `join` — পেন্ডিং গ্রুপ রিকোয়েস্ট ও গ্রুপে জয়েন ম্যানেজ
-
----
-
-<h1 align="center">🐾 ANIMAL POWER SYSTEM</h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&duration=2000&pause=800&color=FFAA00&center=true&vCenter=true&width=700&lines=Lion+Mode+Activated;Wolf+Speed+System;Eagle+Vision+Bot;Tiger+Performance+Engine;Dragon+Ultra+AI+Power;Scorpion+Security+Shield" />
-</p>
-
-<h2 align="center">🐾 ANIMAL MODES</h2>
-
-| Mode | Power |
-|:---:|:---|
-| 🦁 **Lion Mode** | 👑 Admin Power Control |
-| 🐺 **Wolf Mode** | ⚡ Fast Auto Reply |
-| 🦅 **Eagle Mode** | 👁️ Smart Detection System |
-| 🐯 **Tiger Mode** | 🚀 High Speed Execution |
-| 🐉 **Dragon Mode** | 🔥 Ultra AI Power |
-| 🦂 **Scorpion Mode** | 🛡️ Security Shield |
-
----
-
-<h1 align="center">🛡️ PROTECTION & EVENTS</h1>
-
-গ্রুপ সুরক্ষার জন্য বটে যা যা ইভেন্ট ও প্রোটেকশন আছে:
-
-| Event / System | কাজ |
-|:---|:---|
-| 🧱 **antiflood** | মেসেজ-ফ্লাড (স্প্যাম) প্রোটেকশন চালু/বন্ধ |
-| 🚫 **spamban** | বারবার স্প্যাম করলে অটো ব্যান |
-| 🤖 **botautoban** | অন্য বট শনাক্ত করে অটো ব্যান (অ্যাডমিন সুরক্ষাসহ) |
-| 🗣️ **antigali** | বাংলা Anti-Gali সিস্টেম |
-| 🔞 **anti18** | 18+ শব্দ ডিটেক্ট করে ওয়ার্নিং ইমেজ |
-| 🚪 **antiout** | কেউ লিভ নিলে ফান লিমিটসহ আটকানো |
-| 🚷 **antijoin** | নতুন মেম্বার জয়েন কন্ট্রোল |
-| 🔒 **antiProtect / protect** | গ্রুপের নাম, ছবি, নিকনেম, ইমোজি, থিম লক |
-| 👑 **guardian** | Owner Protection System (অ্যাডমিন/নাম পরিবর্তনে সুরক্ষা) |
-| ⛔ **blacklistuser** | ব্ল্যাকলিস্ট ইউজার অটো কিক (JSON + 20 slot) |
-| 🚪 **bossleave** | বস কিক হলে বট গ্রুপ ছেড়ে দেয় |
-| 🎉 **joinNoti** | Ultra Join System + VIP + Daily Report + 10 Frame Auto |
-| 👋 **leave** | কে কিক করল তার নামসহ ফ্রেম + কুলডাউন |
-| 🎨 **adminUpdate** | গ্রুপ আপডেটে ২০+ র‍্যান্ডম স্টাইলিশ থিম |
-| 🔐 **lock / textoff** | গ্রুপ লক — শুধু অ্যাডমিন চ্যাট করতে পারবে |
-| 💎 **vip** | VIP মোড ও VIP ইউজার ম্যানেজ |
-
----
-
-<h1 align="center">🧠 COMMANDS</h1>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/PREFIX-%2F-ff00cc?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/HELP-%2Fhelp-00c6ff?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/MENU-%2Fmenu-ffd200?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/ALL-%2Fhelpall-00e676?style=for-the-badge"/>
-</p>
-
-> 💡 সব কমান্ডের তালিকা দেখতে বটে লিখুন `/help` · `/helpall` · `/menu` — গ্রুপভিত্তিক প্রিফিক্স বদলাতে `/setprefix`।
+<h1 align="center">🚀 DEPLOY GUIDE</h1>
 
 <details>
-<summary><b>🛠️ SYSTEM & ADMIN</b> — ক্লিক করে দেখুন</summary>
+<summary><b>☁️ Render-এ Deploy</b> — ক্লিক করে দেখুন</summary>
 
-`help` · `helpall` · `menu` · `system` · `uptime` · `upt` · `status` · `restart` · `offbot` · `load` · `config` · `settings` · `setbot` · `adminonly` · `adminupdate` · `self` · `0admin` · `listbox` · `allbox` · `thread` · `pending` · `join` · `vip` · `file` · `give` · `install` · `console` · `setprofile` · `setexp` · `delmsg` · `unsend` · `theme` · `notice` · `sendsms` · `outall` · `out`
+1. [render.com](https://render.com)-এ লগইন করে **New +** → **Web Service** চাপুন
+2. GitHub রিপো `BD-BOT-TEAM-444/MR-JUWEL` কানেক্ট করুন
+3. **Build Command:** `npm install`
+4. **Start Command:** `npm start`
+5. **Environment Variables**-এ দিন (দরকার হলে): `JUWEL_TG_TOKEN`, `JUWEL_TG_CHAT`
+6. **Create Web Service** চাপুন — বট নিজেই সারাক্ষণ জেগে থাকবে, UptimeRobot লাগবে না
 
 </details>
 
 <details>
-<summary><b>👥 GROUP & BOX CHAT</b></summary>
+<summary><b>🚆 Railway-তে Deploy</b></summary>
 
-`group` · `groupname` · `groupimage` · `groupemoji` · `setemoji` · `setname` · `newbox` · `boxinfo` · `boxadmin` · `listadmin` · `adduser` · `kick` · `kickall` · `ban` · `lock` · `protect` · `tag` · `mention` · `tid` · `rules` · `setjoin` · `setprefix` · `birthday` · `bday` · `top` · `textoff` · `supportgc`
-
-</details>
-
-<details>
-<summary><b>🛡️ PROTECTION</b></summary>
-
-`antiflood` · `antigali` · `anti18` · `antijoin` · `antiout` · `botautoban` · `spamban` · `autoban` · `fixspam` · `protect`
+1. [railway.app](https://railway.app)-এ লগইন করে **New Project** → **Deploy from GitHub repo** চাপুন
+2. রিপো `BD-BOT-TEAM-444/MR-JUWEL` সিলেক্ট করুন
+3. **Settings** → **Start Command:** `npm start`
+4. **Variables** ট্যাবে দরকারি Environment Variables দিন
+5. Deploy শেষ হলে **Logs** দেখে নিশ্চিত হন বট লগইন করেছে
 
 </details>
 
 <details>
-<summary><b>🤖 AI & IMAGE TOOLS</b></summary>
+<summary><b>🟣 Heroku-তে Deploy</b></summary>
 
-`gptgen` · `flux` · `poli` · `edit` · `editpro` · `refine` · `prompt` · `animate` · `art` · `4k` · `ai` · `baby`
-
-</details>
-
-<details>
-<summary><b>📥 MEDIA & DOWNLOADER</b></summary>
-
-`youtube` · `video` · `song` · `sing` · `sing2` · `mp3` · `allvideo` · `shoti` · `rasian` · `autodl` · `getlink` · `catbox` · `imgur` · `say` · `x` (text-to-speech) · `sigma` · `sigmaboy` · `attitude` · `sad` · `random` · `anemi`
+1. নিচের **Deploy to Heroku** বাটনে চাপুন
+2. অ্যাপের নাম দিয়ে **Deploy app** চাপুন
+3. Deploy শেষ হলে **Resources** ট্যাবে `worker` বা `web` ডাইনো চালু করুন
 
 </details>
 
 <details>
-<summary><b>🎴 BANNER & FRAME MAKERS</b> (Avatar Canvas)</summary>
+<summary><b>🐙 GitHub Actions-এ রান</b></summary>
 
-`couple` · `love` · `love1` · `crush` · `crush1` · `bf` · `gf` · `besti` · `bestu` · `bestfriend` · `bro` · `kiss` · `hug` · `hug2` · `married` · `pair` · `pairing` · `bonk` · `sala` · `chipa` · `toilet` · `rip1` · `fbcover` · `fbpost` · `post` · `family`
-
-</details>
-
-<details>
-<summary><b>😂 FUN & MEME</b></summary>
-
-`slap` · `slap2` · `batslap` · `pet` · `pat` · `jail` · `goru` · `chor` · `dim` · `arrest` · `bigtext` · `rip` · `tokai` · `pabna` · `fokir` · `pem` · `bijiboy` · `bijigirl` · `doya` · `shayri` · `caption` · `wish` · `war` · `boom` · `nokia` · `mix`
+নিচের **DEPLOY_WORKFLOWS** অংশের কোড `.github/workflows/main.yml` ফাইলে রাখুন। বট প্রতি ৬ ঘণ্টায় নিজে আবার চালু হবে।
 
 </details>
-
-<details>
-<summary><b>🎮 GAMES & ECONOMY</b></summary>
-
-`quiz` (বাংলা কুইজ) · `casino` · `bc` (Bầu Cua) · `daily` (ডেইলি কয়েন + streak) · `rank` (র‍্যাঙ্ক কার্ড)
-
-</details>
-
-<details>
-<summary><b>🧰 UTILITIES & TOOLS</b></summary>
-
-`uid` · `profile` · `ckuser` · `ckbot` · `numinfo` · `age` · `weather` · `ss` (website screenshot) · `qr` · `font` · `wallpaper` · `google` · `search` · `pic` · `github` · `ar` · `bn` · `en` (translate) · `text` · `scan` · `autoseen`
-
-</details>
-
-<details>
-<summary><b>🕌 ISLAMIC</b></summary>
-
-`ramadanauto` · `sura` · `islamick` · `islam` · `allah`
-
-</details>
-
-<details>
-<summary><b>💞 LOVE & COUPLE</b></summary>
-
-`lv` · `lv2` · `lv3` · `love2` · `love3` · `kiss1` · `kiss2` · `kiss3` · `married3` · `pair1` · `pair2` · `coupledp` · `animedp` · `boypp` · `girlpp` · `girl`
-
-</details>
-
-<p align="center">
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/blob/main/LICENSE"><img src="https://img.shields.io/github/license/GOAT-MIRAI-MIX/MR-JUWEL?style=for-the-badge" alt="License"/></a>
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/issues"><img src="https://img.shields.io/github/issues/GOAT-MIRAI-MIX/MR-JUWEL?style=for-the-badge" alt="GitHub issues"/></a>
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/network/members"><img src="https://img.shields.io/github/forks/GOAT-MIRAI-MIX/MR-JUWEL?style=for-the-badge" alt="GitHub forks"/></a>
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/stargazers"><img src="https://img.shields.io/github/stars/GOAT-MIRAI-MIX/MR-JUWEL?style=for-the-badge" alt="GitHub stars"/></a>
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/last-commit/GOAT-MIRAI-MIX/MR-JUWEL?style=for-the-badge" alt="Last commit"/></a>
-</p>
 
 ---
 
@@ -625,8 +293,53 @@ Render-এ Self Keep-Alive — UptimeRobot ছাড়াই সারাক্
 <h1 align="center">📊 GITHUB STATS</h1>
 
 <p align="center">
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=GOAT-MIRAI-MIX&repo=MR-JUWEL&theme=tokyonight&hide_border=true"/>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/stargazers"><img src="https://img.shields.io/github/stars/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=ffd200" alt="Stars"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/network/members"><img src="https://img.shields.io/github/forks/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=00c6ff" alt="Forks"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/watchers"><img src="https://img.shields.io/github/watchers/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&logo=github&color=a855f7" alt="Watchers"/></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/issues"><img src="https://img.shields.io/github/issues/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ff4d4d" alt="Issues"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/pulls"><img src="https://img.shields.io/github/issues-pr/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ffaa00" alt="Pull Requests"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/graphs/contributors"><img src="https://img.shields.io/github/contributors/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00e676" alt="Contributors"/></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/commit-activity/m/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00b2ff" alt="Commit Activity"/></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/commits/main"><img src="https://img.shields.io/github/last-commit/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=ff00cc" alt="Last Commit"/></a>
+  <img src="https://img.shields.io/github/repo-size/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=7c4dff" alt="Repo Size"/>
+  <img src="https://img.shields.io/github/languages/top/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=f7df1e" alt="Top Language"/>
+  <img src="https://img.shields.io/github/languages/count/BD-BOT-TEAM-444/MR-JUWEL?style=for-the-badge&color=00ffa3" alt="Languages"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=BD-BOT-TEAM-444&repo=MR-JUWEL&theme=tokyonight&hide_border=true"/>
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=BD-BOT-TEAM-444&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" height="165"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=BD-BOT-TEAM-444&layout=compact&theme=tokyonight&hide_border=true" height="165"/>
+</p>
+
+---
+
+<h1 align="center">🌟 STAR HISTORY</h1>
+
+<p align="center">
+  <a href="https://star-history.com/#BD-BOT-TEAM-444/MR-JUWEL&Date">
+    <img src="https://api.star-history.com/svg?repos=BD-BOT-TEAM-444/MR-JUWEL&type=Date" alt="Star History Chart" width="85%"/>
+  </a>
+</p>
+
+---
+
+<h1 align="center">🤝 CONTRIBUTORS</h1>
+
+<p align="center">
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=BD-BOT-TEAM-444/MR-JUWEL" alt="Contributors"/>
   </a>
 </p>
 
@@ -635,7 +348,7 @@ Render-এ Self Keep-Alive — UptimeRobot ছাড়াই সারাক্
 <h1 align="center">⚡ LIVE DEPLOY</h1>
 
 <p align="center">
-  <a href="https://heroku.com/deploy?template=https://github.com/GOAT-MIRAI-MIX/MR-JUWEL"><img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku"/></a>
+  <a href="https://heroku.com/deploy?template=https://github.com/BD-BOT-TEAM-444/MR-JUWEL"><img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku"/></a>
   <a href="https://render.com"><img src="https://img.shields.io/badge/Deploy%20On-Render-4353ff?style=for-the-badge&logo=render&logoColor=white" alt="Render"/></a>
   <a href="https://railway.app"><img src="https://img.shields.io/badge/Deploy%20On-Railway-a855f7?style=for-the-badge&logo=railway&logoColor=white" alt="Railway"/></a>
 </p>
@@ -680,40 +393,6 @@ jobs:
 
 ---
 
-<h1 align="center">🚀 HOW TO RUN THIS CHAT BOT</h1>
-
-### Steps to Run the Bot
-
-**Start Command** — বটের ফোল্ডারে গিয়ে:
-
-```bash
-git clone https://github.com/GOAT-MIRAI-MIX/MR-JUWEL.git
-cd MR-JUWEL
-npm install
-node Juwel.js        # অথবা: npm start
-```
-
-**Render-এ** (UptimeRobot ছাড়া সারাক্ষণ অনলাইন):
-
-```bash
-node JuwelKeepalive.js
-```
-
-> ⚠️ সবসময় `npm start` / `node Juwel.js` / `node JuwelKeepalive.js` — `node Main.js` নয়।
-> `appstate.json` এ কুকি বসান, `config.json` এ `ADMINBOT` / `DEVELOPER` এ আপনার UID দিন।
-
----
-
-<h1 align="center">🧰 HOW TO USE THESE PLATFORMS</h1>
-
-| Platform | কী করে |
-|:---:|:---|
-| <img src="https://img.icons8.com/color/48/000000/replit.png"/><br/>**Replit** | অনলাইন কোডিং এনভায়রনমেন্ট — সেটআপ ছাড়াই ব্রাউজারে কোড লিখুন, রান ও টেস্ট করুন। ফ্রি অ্যাকাউন্টে নতুন "Repl" খুলে JavaScript, Python, C++ সহ অনেক ভাষায় কোড করা যায়। দ্রুত প্রোটোটাইপ, শেখা ও রিয়েল-টাইম কোলাবরেশনের জন্য দারুণ; পাবলিক URL-এ সিম্পল ওয়েব অ্যাপও হোস্ট করা যায়। |
-| <img src="https://img.icons8.com/fluency/48/000000/cloud.png"/><br/>**Render** | ক্লাউড হোস্টিং — সার্ভার ম্যানেজ না করেই ওয়েবসাইট, API ও অ্যাপ ডিপ্লয়। লোকালি বা Replit-এ বানিয়ে কোড পুশ করলেই কন্টিনিউয়াস ডিপ্লয়মেন্ট। Auto SSL, custom domain ও background worker সাপোর্ট করে। |
-| <img src="https://img.icons8.com/fluency/48/000000/github.png"/><br/>**GitHub** | Git-ভিত্তিক ভার্সন কন্ট্রোল ও কোলাবরেশন প্ল্যাটফর্ম। রিপোজিটরিতে কোড সংরক্ষণ, পরিবর্তন ট্র্যাক, pull request ও issue দিয়ে টিমওয়ার্ক, README/wiki ডকুমেন্টেশন এবং CI/CD অটোমেশন। |
-
----
-
 <h1 align="center">👤 ABOUT ADMIN</h1>
 
 <p align="center">
@@ -747,16 +426,15 @@ node JuwelKeepalive.js
   <img src="assets/thank-you.svg" alt="Thank You For Using My Fork" width="100%"/>
 </p>
 
-<h2 align="center">💖 আমার ফর্ক ব্যবহার করার জন্য অনেক ধন্যবাদ! 💖</h2>
+<h2 align="center">💖 আমার ফর্ক ব্যবহার করার জন্য  ধন্যবাদ! 💖</h2>
 
 
 <p align="center">
-  🗓️ <i>Release Date:</i> <code>07/11/2025 at 02:00</code><br/>
   ⭐ <b>Please don't forget to give a star after forking! It really helps!</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GOAT-MIRAI-MIX/MR-JUWEL"><img src="https://img.icons8.com/fluency/48/000000/github.png" alt="GitHub"></a>
+  <a href="https://github.com/BD-BOT-TEAM-444/MR-JUWEL"><img src="https://img.icons8.com/fluency/48/000000/github.png" alt="GitHub"></a>
 </p>
 
 <p align="center"><b>I hope you enjoy my fork! Thank you for supporting the cyber chat bot community! 🫶</b></p>
