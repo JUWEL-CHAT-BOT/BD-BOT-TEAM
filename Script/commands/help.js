@@ -1,5 +1,4 @@
 const fs = require("fs-extra");
-const axios = require("axios");
 
 module.exports.config = {
   name: "help",
@@ -9,7 +8,7 @@ module.exports.config = {
   description: "All commands in one serial list + command info",
   commandCategory: "system",
   usages: "[command name]",
-  cooldowns: 5
+  cooldowns: 0
 };
 
 // ── 𝙼𝚘𝚗𝚘 𝙵𝚘𝚗𝚝 (𝙰𝙱𝙲𝙳 / 𝚊𝚋𝚌𝚍 / 𝟶𝟷𝟸𝟹) ──
@@ -24,8 +23,11 @@ function toMono(text) {
 }
 
 // ── ⚙ সেটিংস ──
-const USER_COOLDOWN = 5 * 60 * 1000;   // একই ইউজার ৫ মিনিটের আগে আবার help দিতে পারবে না
-const AUTO_DELETE   = 5 * 60 * 1000;   // ৫ মিনিট পর মেসেজ অটো ডিলিট
+const COOLDOWN_BOT_ADMIN   = 0;                // কনফিগের অ্যাডমিন: কুলডাউন নেই
+const COOLDOWN_GROUP_ADMIN = 1 * 60 * 1000;    // গ্রুপ অ্যাডমিন: ১ মিনিট
+const COOLDOWN_USER        = 2 * 60 * 1000;    // নর্মাল ইউজার: ২ মিনিট
+const AUTO_DELETE          = 5 * 60 * 1000;    // ৫ মিনিট পর মেসেজ অটো ডিলিট
+const MAX_LEN              = 4900;             // এক মেসেজে সর্বোচ্চ কত অক্ষর (এর বেশি হলে ছোট ফরম্যাটে যাবে)
 const userCooldowns = new Map();
 
 // ── 🗑️ অটো ডিলিট ──
@@ -42,6 +44,16 @@ function sendAutoDelete(api, msg, threadID, replyID) {
   }, replyID);
 }
 
+// ── একটার পর একটা মেসেজ পাঠানো (সিরিয়াল ঠিক রাখতে) ──
+function sendAutoDeleteAsync(api, msg, threadID, replyID) {
+  return new Promise(resolve => {
+    api.sendMessage(msg, threadID, (err, info) => {
+      if (!err) scheduleDelete(api, info);
+      resolve();
+    }, replyID);
+  });
+}
+
 // ── config.json পড়া ──
 function readConfig() {
   try {
@@ -56,6 +68,39 @@ function readConfig() {
 function getPrefix() {
   const cfgJson = readConfig();
   return cfgJson.PREFIX || global.config?.PREFIX || "!";
+}
+
+// ── 🤖 কনফিগ থেকে বটের নাম ──
+function getBotName() {
+  const cfgJson = readConfig();
+  return cfgJson.BOTNAME || global.config?.BOTNAME || "⎯꯭𓆩꯭𝆺𝅥😻⃞𝐑⃞𝐈⃞𝐘⃞𝐀⃞༢࿐";
+}
+
+// ── 👑 কনফিগ থেকে অ্যাডমিনের নাম ──
+function getAdminName() {
+  const cfgJson = readConfig();
+  return cfgJson.ADMIN_NAME || cfgJson.OWNER_NAME || global.config?.ADMIN_NAME || global.config?.OWNER_NAME || "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+}
+
+// ── 🔎 কনফিগে থাকা বট অ্যাডমিন কিনা ──
+function isBotAdmin(senderID) {
+  const cfgJson = readConfig();
+  const list = [
+    ...(Array.isArray(cfgJson.ADMINBOT) ? cfgJson.ADMINBOT : []),
+    ...(Array.isArray(global.config?.ADMINBOT) ? global.config.ADMINBOT : [])
+  ].map(String);
+  return list.includes(String(senderID));
+}
+
+// ── 🔎 গ্রুপ অ্যাডমিন কিনা ──
+async function isGroupAdmin(api, threadID, senderID) {
+  try {
+    const info = await api.getThreadInfo(threadID);
+    const ids = (info.adminIDs || []).map(a => String(a.id || a));
+    return ids.includes(String(senderID));
+  } catch (e) {
+    return false;
+  }
 }
 
 // ── 📋 নির্দিষ্ট কমান্ডের তথ্য ──
@@ -75,9 +120,8 @@ async function sendCommandInfo(api, event, commandName) {
   }
 
   const cfg = cmd.config || {};
-  const cfgJson = readConfig();
-  const botName = cfgJson.BOTNAME || "⎯꯭𓆩꯭𝆺𝅥😻⃞𝐑⃞𝐈⃞𝐘⃞𝐀⃞༢࿐";
-  const ownerName = cfgJson.OWNER_NAME || "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
+  const botName = getBotName();
+  const adminName = getAdminName();
 
   const permMap = {
     0: "👤 " + toMono("All User"),
@@ -101,7 +145,7 @@ async function sendCommandInfo(api, event, commandName) {
 ╠════════════════╣
 ║ ⚙ ${toMono("Prefix")} ⇢ ${toMono(prefix)}
 ║ 🤖 ${toMono("Bot")} ⇢ ${botName}
-║ 👑 ${toMono("Owner")} ⇢ ${ownerName}
+║ 👑 ${toMono("Admin")} ⇢ ${adminName}
 ╚════════════════╝`;
 
   return sendAutoDelete(api, infoText, threadID, messageID);
@@ -116,6 +160,8 @@ async function sendHelp(api, event, args) {
   const { commands } = global.client;
   const { threadID, messageID } = event;
   const prefix = getPrefix();
+  const botName = getBotName();
+  const adminName = getAdminName();
 
   // সব কমান্ড A-Z সিরিয়ালে
   const allCmds = [...new Set(
@@ -124,78 +170,87 @@ async function sendHelp(api, event, args) {
 
   // ── এক সিরিয়ালে লিস্ট: প্রতি লাইনে একটা কমান্ড, কোনো ফাঁক নেই ──
   const pad = String(allCmds.length).length;
-  const commandList = allCmds.map((cmd, i) =>
+  const lines = allCmds.map((cmd, i) =>
     `【${toMono(String(i + 1).padStart(pad, "0"))}】 ➜ ${toMono(cmd)}`
-  ).join("\n");
+  );
 
-  const finalText =
+  const header =
 `┏━━━━━━━━━━━━━━━━┓
    ✿ ${toMono("COMMAND LIST")} ✿
 ┗━━━━━━━━━━━━━━━━┛
-${commandList}
+`;
+
+  const footer =
+`
 ┏━━━━━━━━━━━━━━━━┓
   ✦ ${toMono("Total")}: ${toMono(allCmds.length)} ${toMono("Commands")} ✦
   📌 ${toMono("Info")}: ${toMono(prefix)}${toMono("help")} ${toMono("<cmd>")}
+  🤖 ${toMono("Bot")}: ${botName}
+  👑 ${toMono("Admin")}: ${adminName}
 ┗━━━━━━━━━━━━━━━━┛`;
 
-  const cacheDir = __dirname + "/cache";
-  const imgPath = cacheDir + "/helpallbg.jpg";
-  const bg = "https://i.imgur.com/MZOc4a3.jpeg";
+  // ── সব কমান্ড একটাই মেসেজে। মেসেজ বেশি বড় হলে মেসেঞ্জার কেটে দেয়, তাই
+  //    দরকার হলে লিস্টটা নিজে নিজে ছোট ফরম্যাটে নামিয়ে আনা হবে ──
+  const plainLines = allCmds.map((cmd, i) =>
+    `【${String(i + 1).padStart(pad, "0")}】 ➜ ${cmd}`
+  );
 
-  try {
-    fs.ensureDirSync(cacheDir);
+  // কমান্ডের নাম মনো ফন্টেই থাকবে, শুধু নম্বরটা সাধারণ অঙ্কে (মেসেজ ছোট করার জন্য)
+  const semiLines = allCmds.map((cmd, i) =>
+    `${String(i + 1).padStart(pad, "0")} ➜ ${toMono(cmd)}`
+  );
 
-    const res = await axios({
-      url: encodeURI(bg),
-      method: "GET",
-      responseType: "stream",
-      headers: { "User-Agent": "Mozilla/5.0" }
-    });
-
-    const writer = fs.createWriteStream(imgPath);
-    res.data.pipe(writer);
-
-    writer.on("finish", () => {
-      api.sendMessage(
-        { body: finalText, attachment: fs.createReadStream(imgPath) },
-        threadID,
-        (err, info) => {
-          try { fs.unlinkSync(imgPath); } catch (e) {}
-          if (!err) scheduleDelete(api, info);
-        },
-        messageID
-      );
-    });
-
-    writer.on("error", () => {
-      sendAutoDelete(api, finalText, threadID, messageID);
-    });
-
-  } catch (error) {
-    console.error("Error:", error);
-    sendAutoDelete(api, finalText, threadID, messageID);
+  let body = header + lines.join("\n") + footer;           // ১) পুরো মনো ফন্ট (আগের মতো)
+  if (body.length > MAX_LEN) {
+    body = header + semiLines.join("\n") + footer;         // ২) নাম মনো ফন্টে, নম্বর সাধারণ
   }
+  if (body.length > MAX_LEN) {
+    body = header + plainLines.join("\n") + footer;        // ৩) সব সাধারণ ফন্ট
+  }
+  if (body.length > MAX_LEN) {
+    const rows = [];                                       // ৪) এক লাইনে ২টা কমান্ড
+    for (let i = 0; i < plainLines.length; i += 2) {
+      rows.push(plainLines.slice(i, i + 2).join("   "));
+    }
+    body = header + rows.join("\n") + footer;
+  }
+
+  return sendAutoDelete(api, body, threadID, messageID);
 }
 
 // ── শুধু prefix দিয়ে চলবে ──
 module.exports.run = async function ({ api, event, args }) {
   const { threadID, messageID, senderID } = event;
-  const now = Date.now();
-  const last = userCooldowns.get(senderID);
 
-  if (last && now - last < USER_COOLDOWN) {
-    const remain = Math.ceil((USER_COOLDOWN - (now - last)) / 1000);
-    const min = Math.floor(remain / 60);
-    const sec = remain % 60;
-    return sendAutoDelete(
-      api,
-      `⏳ ${toMono("Cooldown")}!\n\n` +
-      `আপনি এইমাত্র help কমান্ড ব্যবহার করেছেন।\n` +
-      `আবার ব্যবহার করতে অপেক্ষা করুন: ${min} মিনিট ${sec} সেকেন্ড`,
-      threadID, messageID
-    );
+  // ── রোল অনুযায়ী কুলডাউন ──
+  let cooldown;
+  if (isBotAdmin(senderID)) {
+    cooldown = COOLDOWN_BOT_ADMIN;
+  } else if (await isGroupAdmin(api, threadID, senderID)) {
+    cooldown = COOLDOWN_GROUP_ADMIN;
+  } else {
+    cooldown = COOLDOWN_USER;
   }
 
-  userCooldowns.set(senderID, now);
+  if (cooldown > 0) {
+    const now = Date.now();
+    const last = userCooldowns.get(senderID);
+
+    if (last && now - last < cooldown) {
+      const remain = Math.ceil((cooldown - (now - last)) / 1000);
+      const min = Math.floor(remain / 60);
+      const sec = remain % 60;
+      return sendAutoDelete(
+        api,
+        `⏳ ${toMono("Cooldown")}!\n\n` +
+        `আপনি এইমাত্র help কমান্ড ব্যবহার করেছেন।\n` +
+        `আবার ব্যবহার করতে অপেক্ষা করুন: ${min} মিনিট ${sec} সেকেন্ড`,
+        threadID, messageID
+      );
+    }
+
+    userCooldowns.set(senderID, now);
+  }
+
   return sendHelp(api, event, args);
 };
