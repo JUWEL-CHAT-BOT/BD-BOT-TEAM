@@ -5,12 +5,12 @@ const https = require("https");
 
 module.exports.config = {
   name: "upt",
-  version: "10.0.0",
+  version: "11.0.0",
   hasPermssion: 0,
   credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
   description: "System Status Image (Uptime, RAM, Memory, Ping, Disk + Auto Hosting)",
   commandCategory: "system",
-  usages: "upt",
+  usages: "upt / up",
   cooldowns: 5
 };
 
@@ -23,10 +23,45 @@ try {
   console.log("[upt] canvas লোড হয়নি:", e.message);
 }
 
-// আপনার PNG টা upt_bg.png নামে cache ফোল্ডারে অথবা এই ফাইলের পাশে রাখুন
-const CACHE_DIR = path.join(__dirname, "cache");
+// ================== ব্যাকগ্রাউন্ড ছবির লিঙ্ক ==================
+// ছবি বদলাতে চাইলে শুধু এই লিঙ্কটা বদলান।
+const BG_URL = "https://i.imgur.com/AtketDV.jpeg";
 
-function findBg() {
+const CACHE_DIR = path.join(__dirname, "cache");
+const BG_CACHE_FILE = path.join(CACHE_DIR, "upt_bg_cached.jpg");
+
+// ছবি একবার নামানোর পর মেমোরিতে রাখা হয়, তাই প্রতিবার ডাউনলোড হবে না
+let bgBufferCache = null;
+
+function downloadBuffer(url, redirects = 5) {
+  return new Promise((resolve, reject) => {
+    if (redirects < 0) return reject(new Error("অনেকবার redirect হয়েছে"));
+    const req = https.get(
+      url,
+      { headers: { "User-Agent": "Mozilla/5.0" }, timeout: 15000 },
+      res => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          res.resume();
+          const next = new URL(res.headers.location, url).toString();
+          return resolve(downloadBuffer(next, redirects - 1));
+        }
+        if (res.statusCode !== 200) {
+          res.resume();
+          return reject(new Error("ছবি ডাউনলোড হয়নি, HTTP " + res.statusCode));
+        }
+        const chunks = [];
+        res.on("data", c => chunks.push(c));
+        res.on("end", () => resolve(Buffer.concat(chunks)));
+        res.on("error", reject);
+      }
+    );
+    req.on("timeout", () => req.destroy(new Error("ডাউনলোড টাইমআউট")));
+    req.on("error", reject);
+  });
+}
+
+// লোকাল ফাইল (ব্যাকআপ হিসেবে): upt_bg.png
+function findLocalBg() {
   const dirs = [CACHE_DIR, __dirname];
   for (const d of dirs) {
     try {
@@ -37,11 +72,52 @@ function findBg() {
   return null;
 }
 
+// ছবির বাফার আনে: মেমোরি -> ডিস্ক ক্যাশ -> ইমগুর লিঙ্ক -> লোকাল PNG
+async function getBgImage() {
+  if (bgBufferCache) return loadImage(bgBufferCache);
+
+  // ডিস্ক ক্যাশ
+  try {
+    if (fs.existsSync(BG_CACHE_FILE)) {
+      const buf = fs.readFileSync(BG_CACHE_FILE);
+      if (buf.length > 1000) {
+        const img = await loadImage(buf);
+        bgBufferCache = buf;
+        return img;
+      }
+    }
+  } catch (e) {
+    log("ক্যাশ ছবি পড়া যায়নি, আবার নামানো হচ্ছে:", e.message);
+  }
+
+  // ইমগুর থেকে ডাউনলোড
+  if (BG_URL) {
+    try {
+      const buf = await downloadBuffer(BG_URL);
+      const img = await loadImage(buf); // ছবি ঠিক না হলে এখানেই error দেবে
+      bgBufferCache = buf;
+      try {
+        fs.mkdirSync(CACHE_DIR, { recursive: true });
+        fs.writeFileSync(BG_CACHE_FILE, buf);
+      } catch (e) {}
+      return img;
+    } catch (e) {
+      log("ইমগুর থেকে ছবি আনা যায়নি:", e.message);
+    }
+  }
+
+  // শেষ ভরসা: লোকাল PNG
+  const local = findLocalBg();
+  if (local) return loadImage(local);
+
+  throw new Error("ব্যাকগ্রাউন্ড ছবি পাওয়া যায়নি। ইন্টারনেট/লিঙ্ক চেক করুন: " + BG_URL);
+}
+
 // ফাঁকা টেমপ্লেট (সংখ্যা ছাড়া) ব্যবহার করলে false রাখুন।
 // যদি আগে থেকে নমুনা লেখা (0d 0h 9m 2s, 26% ...) থাকা ছবি ব্যবহার করেন, তাহলে true করে দিন।
 const COVER_SAMPLE = false;
 
-// চাইলে হোস্টিং এর নাম নিজে সেট করতে পারেন (যেমন "RAILWAY")। ফাঁকা রাখলে অটো ধরবে।
+// চাইলে হোস্টিং এর নাম নিজে সেট করতে পারেন (যেমন "RAILWAY"). ফাঁকা রাখলে অটো ধরবে।
 const FORCE_HOST = "";
 
 const COUNT_FILE = path.join(CACHE_DIR, "totalCommands.json");
@@ -246,10 +322,7 @@ function drawBar(ctx, x, y, w, h, pct, c1, c2) {
 }
 
 async function render(data) {
-  const bgPath = findBg();
-  if (!bgPath) throw new Error("upt_bg.png পাওয়া যায়নি। খোঁজা হয়েছে: " + CACHE_DIR + " এবং " + __dirname);
-
-  const bg = await loadImage(bgPath);
+  const bg = await getBgImage();
   const canvas = createCanvas(bg.width, bg.height);
   const ctx = canvas.getContext("2d");
   ctx.drawImage(bg, 0, 0);
@@ -328,7 +401,7 @@ async function render(data) {
   return canvas.toBuffer("image/png");
 }
 
-// ---------- Event (কমান্ড কাউন্ট) ----------
+// ---------- Event (কমান্ড কাউন্ট + up/upt দুটোই চলবে) ----------
 module.exports.handleEvent = async function ({ api, event }) {
   if (!event.body) return;
 
