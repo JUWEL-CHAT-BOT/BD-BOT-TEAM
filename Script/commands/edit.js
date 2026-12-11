@@ -2,6 +2,12 @@ const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
+// ================= IMAGE LIBRARY (sharp থাকলে sharp, না থাকলে jimp) =================
+let sharp = null;
+let Jimp = null;
+try { sharp = require("sharp"); } catch (e) {}
+try { const j = require("jimp"); Jimp = j.Jimp || j; } catch (e) {}
+
 // ================= MY API =================
 const API_URL = "https://juwel-edit-api-2.onrender.com/api/edit";
 const API_KEY = "juwelfree"; // ফর্ক ইউজারদের ফ্রি key
@@ -9,10 +15,10 @@ const API_KEY = "juwelfree"; // ফর্ক ইউজারদের ফ্র�
 // ================= CONFIG =================
 module.exports.config = {
   name: "edit",
-  version: "3.1.0",
+  version: "3.2.0",
   hasPermssion: 0,
   credits: "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
-  description: "Advanced AI Image Editor",
+  description: "Advanced AI Image Editor (অরিজিনাল সাইজ বজায় রাখে)",
   commandCategory: "ai",
   usages: "edit [prompt]",
   cooldowns: 1
@@ -36,6 +42,59 @@ async function getLimit(api, threadID, senderID) {
     }
   } catch (e) {}
   return USER_LIMIT;
+}
+
+// ================= SIZE HELPERS =================
+// ছবির width/height বের করে
+async function getImageSize(buffer) {
+  if (sharp) {
+    const meta = await sharp(buffer).metadata();
+    return { width: meta.width, height: meta.height };
+  }
+  if (Jimp) {
+    const img = await Jimp.read(buffer);
+    return { width: img.bitmap.width, height: img.bitmap.height };
+  }
+  return null;
+}
+
+// এডিট করা ছবিকে অরিজিনালের হুবহু সাইজে আনে
+// fit "cover" = ছবি স্ট্রেচ/চ্যাপ্টা হবে না, দরকার হলে কিনারা থেকে সামান্য কাটবে
+async function resizeTo(buffer, width, height) {
+  if (sharp) {
+    return sharp(buffer)
+      .resize(width, height, { fit: "cover", position: "centre" })
+      .jpeg({ quality: 95 })
+      .toBuffer();
+  }
+  if (Jimp) {
+    const img = await Jimp.read(buffer);
+    if (typeof img.getBufferAsync === "function") {
+      // jimp v0.x
+      img.cover(width, height).quality(95);
+      return img.getBufferAsync(Jimp.MIME_JPEG);
+    }
+    // jimp v1.x
+    img.cover({ w: width, h: height });
+    return img.getBuffer("image/jpeg", { quality: 95 });
+  }
+  return buffer; // কোনো লাইব্রেরি না থাকলে যেমন আছে তেমন
+}
+
+// অরিজিনাল ছবির সাইজ: আগে ডাউনলোড করে মাপে, না পারলে attachment এর তথ্য থেকে নেয়
+async function getOriginalSize(photo) {
+  try {
+    const res = await axios.get(photo.url, { responseType: "arraybuffer", timeout: 60000 });
+    const size = await getImageSize(Buffer.from(res.data));
+    if (size?.width && size?.height) return size;
+  } catch (e) {
+    console.error("⚠️ Original size read failed:", e.message);
+  }
+  if (photo.width && photo.height) return { width: photo.width, height: photo.height };
+  if (photo.largePreviewWidth && photo.largePreviewHeight) {
+    return { width: photo.largePreviewWidth, height: photo.largePreviewHeight };
+  }
+  return null;
 }
 
 // ================= RUN =================
@@ -83,11 +142,15 @@ module.exports.run = async function ({ api, event, args }) {
   const removeLoading = () => loading && api.unsendMessage(loading.messageID);
 
   try {
-    const res = await axios.get(API_URL, {
-      params: { key: API_KEY, url: photo.url, prompt: promptRaw },
-      timeout: 180000,
-      validateStatus: () => true
-    });
+    // অরিজিনাল সাইজ আর API কল একসাথে চলবে, তাই সময় বাড়বে না
+    const [originalSize, res] = await Promise.all([
+      getOriginalSize(photo),
+      axios.get(API_URL, {
+        params: { key: API_KEY, url: photo.url, prompt: promptRaw },
+        timeout: 180000,
+        validateStatus: () => true
+      })
+    ]);
 
     if (!res.data || !res.data.image) {
       throw new Error(JSON.stringify(res.data?.error || res.status).slice(0, 300));
@@ -98,10 +161,30 @@ module.exports.run = async function ({ api, event, args }) {
       timeout: 120000
     });
 
+    let outBuffer = Buffer.from(img.data);
+
+    // ===== অরিজিনাল সাইজে ফেরত আনা =====
+    if (originalSize && (sharp || Jimp)) {
+      try {
+        const editedSize = await getImageSize(outBuffer);
+        if (
+          !editedSize ||
+          editedSize.width !== originalSize.width ||
+          editedSize.height !== originalSize.height
+        ) {
+          outBuffer = await resizeTo(outBuffer, originalSize.width, originalSize.height);
+        }
+      } catch (e) {
+        console.error("⚠️ Resize failed, sending as-is:", e.message);
+      }
+    } else if (!sharp && !Jimp) {
+      console.error("⚠️ sharp বা jimp ইনস্টল নেই, তাই সাইজ ঠিক করা যায়নি। চালান: npm i sharp");
+    }
+
     const cacheDir = path.join(__dirname, "cache");
     await fs.ensureDir(cacheDir);
     const filePath = path.join(cacheDir, `edit_${Date.now()}.jpg`);
-    await fs.writeFile(filePath, Buffer.from(img.data));
+    await fs.writeFile(filePath, outBuffer);
 
     removeLoading();
 
@@ -111,6 +194,8 @@ module.exports.run = async function ({ api, event, args }) {
     userHistory.unshift(promptRaw);
     history.set(senderID, userHistory.slice(0, 5));
 
+    const sizeLine = originalSize ? `┃ 📐 Size: ${originalSize.width}×${originalSize.height}\n` : "";
+
     return api.sendMessage(
       {
         body:
@@ -118,7 +203,7 @@ module.exports.run = async function ({ api, event, args }) {
 ┃ ✅ EDIT COMPLETE
 ┃
 ┃ 🎨 Prompt: ${promptRaw}
-┃ 👤 Edits: ${stats.get(senderID)}
+${sizeLine}┃ 👤 Edits: ${stats.get(senderID)}
 ┃
 ┃ 👑 Credits:
 ┃ ${module.exports.config.credits}
